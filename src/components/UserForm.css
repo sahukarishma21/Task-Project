@@ -1,16 +1,31 @@
-
-.user-form {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-  max-width: 900px;
-  margin: auto;
+/* ========================= */
+/* ===== Base Reset ===== */
+/* ========================= */
+* {
+  box-sizing: border-box;
 }
 
+/* ========================= */
+/* ===== Form Container ===== */
+/* Mobile First Approach */
+/* ========================= */
+.user-form {
+  display: grid;
+  grid-template-columns: 1fr;   /* Mobile default */
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  margin: auto;
+  padding: 10px;
+}
 
+/* ========================= */
+/* ===== Form Group ===== */
+/* ========================= */
 .form-group {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .form-group label {
@@ -20,52 +35,112 @@
   color: #334155;
 }
 
-
+/* ========================= */
+/* ===== Input Styling ===== */
+/* ========================= */
 .form-group input {
+  width: 100%;
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid #d1d5db;
   font-size: 14px;
   background-color: #f8fafc;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
-
+/* Focus */
 .form-group input:focus {
   outline: none;
   border-color: #2563eb;
   background-color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
-  transform: scale(1.02);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-
+/* ========================= */
+/* ===== Submit Button ===== */
+/* ========================= */
 .submit-btn {
-  grid-column: span 2;      
-  width: 180px;             
-  justify-self: center;    
-  padding: 10px;
+  width: 100%;               /* Mobile full width */
+  padding: 12px;
   border-radius: 10px;
   border: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   background: linear-gradient(to right, #2563eb, #1e3a8a);
   color: white;
   cursor: pointer;
   transition: all 0.3s ease;
 }
+
 .submit-btn:hover {
   transform: translateY(-2px);
   opacity: 0.9;
 }
 
-
-@media (max-width: 768px) {
+/* ========================= */
+/* ===== Small Mobile ===== */
+/* ========================= */
+@media (max-width: 480px) {
   .user-form {
-    grid-template-columns: 1fr;
+    padding: 8px;
+    gap: 14px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+  }
+
+  .form-group input {
+    font-size: 13px;
+    padding: 10px;
   }
 
   .submit-btn {
-    grid-column: span 1;
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+/* ========================= */
+/* ===== Tablet (>= 768px) ===== */
+/* ========================= */
+@media (min-width: 768px) {
+  .user-form {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 720px;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .submit-btn {
+    grid-column: span 2;
+    width: 180px;
+    justify-self: center;
+  }
+}
+
+/* ========================= */
+/* ===== Large Screens (>= 1024px) ===== */
+/* ========================= */
+@media (min-width: 1024px) {
+  .user-form {
+    max-width: 850px;
+    gap: 22px;
+  }
+
+  .submit-btn {
+    width: 200px;
+  }
+}
+
+
+@media (min-width: 1440px) {
+  .user-form {
+    max-width: 1000px;
+    gap: 24px;
+  }
+
+  .form-group input {
+    font-size: 15px;
   }
 }
